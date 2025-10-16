@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sorry Meri Rani Sahiba 💕</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onload="init3DHeart()" onerror="fallbackToCSSHeart()"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff69b4, #ffb6c1, #ff1493);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            touch-action: manipulation;
+        }
+        #canvas-container, #css-heart-fallback {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        #css-heart-fallback {
+            display: none; /* Hidden if 3D loads */
+        }
+        .css-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 90px;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            animation: beat 1.5s infinite ease-in-out;
+        }
+        .css-heart:before,
+        .css-heart:after {
+            content: '';
+            width: 52px;
+            height: 80px;
+            position: absolute;
+            left: 50px;
+            top: 0;
+            transform: rotate(-45deg);
+            background: #ff69b4;
+            border-radius: 50px 50px 0 0;
+            transform-origin: 0 100%;
+        }
+        .css-heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        @keyframes beat {
+            0% { transform: translate(-50%, -50%) rotate(-45deg) scale(1); }
+            50% { transform: translate(-50%, -50%) rotate(-45deg) scale(1.1); }
+            100% { transform: translate(-50%, -50%) rotate(-45deg) scale(1); }
+        }
+        .content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8em;
+            color: #fff;
+            text-shadow: 0 3px 8px rgba(255, 20, 147, 0.6);
+            margin: 10px 0;
+            opacity: 0;
+        }
+        p {
+            font-size: 1em;
+            max-width: 90%;
+            line-height: 1.5;
+            margin: 10px 0;
+            opacity: 0;
+            color: #ffe4e1;
+        }
+        .bold {
+            font-weight: 600;
+            font-size: 1.2em;
+            color: #ff69b4;
+        }
+        .button {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 20, 147, 0.7);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            touch-action: manipulation;
+            margin: 5px;
+        }
+        .button:hover, .button:active {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(255, 20, 147, 1);
+        }
+        .share-btn {
+            background: #25D366;
+        }
+        .share-btn:hover, .share-btn:active {
+            background: #20b958;
+        }
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .heart-particle {
+            position: absolute;
+            font-size: 1.5em;
+            color: #ff69b4;
+            animation: float 3s ease-out forwards;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            p { font-size: 0.9em; }
+            .button { font-size: 1em; padding: 10px 25px; }
+        }
+        @media (max-width: 400px) {
+            h1 { font-size: 1.8em; }
+            p { font-size: 0.85em; }
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <div id="css-heart-fallback">
+        <div class="css-heart"></div>
+    </div>
+    <div class="hearts-container" id="hearts"></div>
+    <div class="content">
+        <h1>Sorry Meri Pyari Rani Sahiba 💖</h1>
+        <p>
+            Sorry aaj na m call kr paya na m kuch dino se sahi se baat kr rha hu, I know how much bura you must've felt, the thing is not to bluff like honestly there's only one thing jo m din bhar Krna chahta hu vo h aapse baat lekin abhi pichle kuch dino se I just wasn't able to. Mujhe ye bhi pta h ki time hota nhi h nikalna pdta h and I literally do try my best like abhi diwali h too phle ghar ki safai fhir light's lgani h puja ka saman, coaching jiski ab timing increase krdi h sir ne, ye bhi pta h ki you might think "inke bich me bhi m time nikal skta h" lekin m kya kruu.
+        </p>
+        <p>
+            Tbh I can't bear any risk or chances which would affect you and our bond isliye bs like lemme tell you mataji or pitaji daily for sure phone check krte h mere sone ke baad isliye insta delete krke sota hu, I promise abse m or try krunga the only that matters the most to me is YOU and only YOU, I'm can't I would never ever hurt you lekin still mere ye jo actions h inki vgeh se I did, sath me leaving on seen m aisa nhi krta bs jaise he phone leke baithta hu or reply type kr rha hota hu tbhi mummy baar baar bula leti h abhi bhi jb reply nhi kiya sirf ek message Kiya tha tb bhi mummy ne hr bulaya tha.
+        </p>
+        <p>
+            Sorry (ik ki sorry isn't enough so I will from now on be better I want to be the Best for you cuz you deserve the best), ab you might think ye sb krne ka time h, aaj subha or dopher ke baad ab phone mila h dhang se 😭
+        </p>
+        <p class="bold">
+            SORRY RANI SAHIBA PLEASEEEE MAAF KR DIJIYE 😭😭😭
+        </p>
+        <button class="button" onclick="forgiveMe()">Maaf Kar Do Na? 💕</button>
+        <button class="button share-btn" onclick="shareOnWhatsApp()">Share on WhatsApp 📱</button>
+    </div>
+
+    <script>
+        let heart3D; // Global for 3D heart
+
+        function init3DHeart() {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+
+            const heartShape = new THREE.Shape();
+            heartShape.moveTo(0, 0.5);
+            heartShape.bezierCurveTo(0, 0.8, -0.5, 1, -1, 0.5);
+            heartShape.bezierCurveTo(-1.5, 0, -1, -0.5, 0, -1);
+            heartShape.bezierCurveTo(1, -0.5, 1.5, 0, 1, 0.5);
+            heartShape.bezierCurveTo(0.5, 1, 0, 0.8, 0, 0.5);
+
+            const geometry = new THREE.ExtrudeGeometry(heartShape, { depth: 0.3, bevelEnabled: false });
+            const material = new THREE.MeshBasicMaterial({ color: 0xff69b4, transparent: true, opacity: 0.7 });
+            heart3D = new THREE.Mesh(geometry, material);
+            heart3D.scale.set(1.5, 1.5, 1.5);
+            scene.add(heart3D);
+
+            camera.position.z = 4;
+
+            let time = 0;
+            function animate() {
+                requestAnimationFrame(animate);
+                time += 0.02;
+                if (heart3D) {
+                    heart3D.rotation.y += 0.01;
+                    heart3D.scale.set(1.5 + Math.sin(time * 3) * 0.05, 1.5 + Math.sin(time * 3) * 0.05, 1.5);
+                }
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            document.getElementById('css-heart-fallback').style.display = 'none'; // Hide fallback
+        }
+
+        function fallbackToCSSHeart() {
+            console.log('3D failed, using CSS heart');
+            document.getElementById('css-heart-fallback').style.display = 'block';
+            document.getElementById('canvas-container').style.display = 'none';
+        }
+
+        // GSAP Animations
+        gsap.from('h1', { y: -30, opacity: 0, duration: 1.2, ease: 'back.out(1.7)' });
+        gsap.from('p', { y: 20, opacity: 0, duration: 1, stagger: 0.2, ease: 'power2.out', delay: 0.3 });
+        gsap.from('.button', { scale: 0, opacity: 0, duration: 1, ease: 'elastic.out(1, 0.5)', stagger: 0.2, delay: 0.8 });
+
+        function showHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.innerHTML = ['💖', '💕', '😘'][Math.floor(Math.random() * 3)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                heartsContainer.appendChild(heart);
+                setTimeout(() => heart.remove(), 3000);
+            }
+        }
+
+        function forgiveMe() {
+            if (heart3D) {
+                gsap.to(heart3D.scale, { x: 2, y: 2, z: 2, duration: 0.4, yoyo: true, repeat: 2 });
+            } else {
+                gsap.to('.css-heart', { scale: 1.5, duration: 0.4, yoyo: true, repeat: 2 });
+            }
+            showHearts();
+            alert("Rani Sahiba, please maaf kar do! Main dil se promise karta hu, abse sirf tumhara time! 😍❤️");
+        }
+
+        function shareOnWhatsApp() {
+            const message = `Meri pyari Rani Sahiba, please yeh dekho aur maaf kar do! 😭💖 ${window.location.href}`;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        window.onload = () => showHearts();
+    </script>
+</body>
+</html>
